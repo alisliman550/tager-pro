@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تاجر برو v2.0 (Tager Pro) — أذكى مولّد فواتير متكيّف ونظام أرباح للتجار</title>
+  <style>
+    :root {
+      --bg: #070d18;
+      --surface: #10192b;
+      --surface-2: #162238;
+      --border: #243452;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #0b2530 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    nav {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: sticky; top: 0;
+      background: rgba(7, 13, 24, 0.9);
+      backdrop-filter: blur(12px); z-index: 40;
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .logo-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      display: grid; place-items: center; font-size: 15px; color: #fff;
+    }
+    .v-badge {
+      background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4);
+      font-size: 11px; padding: 1px 8px; border-radius: 99px;
+    }
+    .nav-cta {
+      background: var(--emerald); color: #fff; text-decoration: none;
+      padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+    }
+    .nav-cta:hover { background: var(--emerald-dark); }
+
+    .hero { padding: 54px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 36px; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } }
+
+    .pill {
+      display: inline-block;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.45);
+      color: #6ee7b7; padding: 5px 14px; border-radius: 99px;
+      font-size: 12.5px; font-weight: 700; margin-bottom: 15px;
+    }
+    .hero h1 { font-size: clamp(27px, 4vw, 43px); line-height: 1.3; font-weight: 900; margin-bottom: 15px; }
+    .hero h1 span { color: var(--emerald); }
+    .hero p { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 900px) { .hero-actions { justify-content: center; } }
+
+    .btn-main {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fff; text-decoration: none;
+      padding: 14px 28px; border-radius: 12px; font-weight: 800; font-size: 16px;
+      box-shadow: 0 12px 28px rgba(16,185,129,0.3);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.18s;
+    }
+    .btn-main:hover { transform: translateY(-2px); }
+    .btn-sec {
+      border: 1px solid var(--border); color: var(--text); text-decoration: none;
+      padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      background: rgba(255,255,255,0.03);
+    }
+    .trust-row { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #cbd5e1; }
+    @media (max-width: 900px) { .trust-row { justify-content: center; } }
+
+    .hero-img-wrap {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(16,185,129,0.35);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .hero-img-wrap img { width: 100%; display: block; }
+
+    section { padding: 50px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+    .sec-head h2 { font-size: clamp(22px, 3vw, 31px); font-weight: 800; margin-bottom: 9px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    .modes-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .mode-chip {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 7px; }
+    .card p { color: var(--muted); font-size: 13.5px; }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(16,185,129,0.14); color: var(--emerald);
+      display: grid; place-items: center; font-size: 20px; margin-bottom: 12px;
+    }
+
+    .bundle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .bundle-card {
+      background: linear-gradient(180deg, var(--surface) 0%, #0d1526 100%);
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .bundle-tag {
+      align-self: flex-start; background: rgba(245,158,11,0.16); color: #fcd34d;
+      padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    }
+    .bundle-card ul { list-style: none; display: grid; gap: 7px; margin-top: 6px; font-size: 13.5px; color: #cbd5e1; }
+    .bundle-card ul li::before { content: "✓ "; color: var(--emerald); font-weight: 900; }
+
+    .pricing-box {
+      max-width: 740px; margin: 0 auto;
+      background: linear-gradient(145deg, #0e1e33 0%, #081e1c 100%);
+      border: 2px solid var(--emerald); border-radius: 22px;
+      padding: 36px 28px; text-align: center;
+      box-shadow: 0 24px 60px rgba(16,185,129,0.2);
+    }
+    .price-old { text-decoration: line-through; color: var(--muted); font-size: 18px; }
+    .price-now { font-size: 48px; font-weight: 900; color: #fff; line-height: 1.2; margin: 6px 0; }
+    .price-now span { font-size: 18px; color: var(--emerald); font-weight: 700; }
+    .pay-methods { margin: 20px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .pay-chip {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    }
+    .steps-mini {
+      text-align: right; background: rgba(7,13,24,0.6); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; margin: 20px 0; font-size: 14px;
+    }
+    .steps-mini ol { padding-right: 18px; display: grid; gap: 6px; color: #cbd5e1; }
+
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+    summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.07); padding: 26px 0; text-align: center; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">
+        <div class="logo-mark">TP</div>
+        <span>تاجر برو</span>
+        <span class="v-badge">v2.0 الذكي</span>
+      </div>
+      <a href="#pricing" class="nav-cta">احصل على الباقة الآن</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">🔥 الإصدار الثاني v2.0 — متكيّف مع أي محل أو براند أونلاين</span>
+        <h1>أذكى <span>استوديو فواتير ونظام أرباح</span> للتجار وأصحاب البراندات — بدون اشتراكات شهرية!</h1>
+        <p>طلّع فاتورة احترافية بلوجو وألوان براندك في <strong>10 ثوانٍ</strong> (صورة PNG جاهزة للواتساب + PDF + إيصال حراري 80mm)، وتابع صافي ربحك الحقيقي بعد الإعلانات والمرتجعات — شغّال على جهازك أوفلاين مدى الحياة.</p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn-main">⚡ اطلب تاجر برو v2.0 بـ <span class="js-price">249</span> ج.م</a>
+          <a href="#features" class="btn-sec">شوف المميزات الذكية</a>
+        </div>
+        <div class="trust-row">
+          <span>✅ دفع مرة واحدة مدى الحياة</span>
+          <span>✅ يعمل بدون إنترنت 100%</span>
+          <span>✅ يدعم مصر والخليج وعربي/إنجليزي</span>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="cover.jpg" alt="باقة تاجر برو v2.0 لإدارة المتاجر والفواتير" />
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <h2>يتكيّف تلقائيًا مع طبيعة أي منتج أو نشاط تجاري بضغطة زر!</h2>
+        <p>اختار مجال شغلك، وأعمدة الفاتورة وسياسات الاستبدال والضمان بتتغيّر فورًا:</p>
+      </div>
+      <div class="modes-strip">
+        <span class="mode-chip">🛒 سوبر ماركت وبقالة (كاشير POS وباركود)</span>
+        <span class="mode-chip">👕 ملابس وأحذية (مقاس / لون)</span>
+        <span class="mode-chip">🧴 عطور وتجميل (حجم / تركيز)</span>
+        <span class="mode-chip">📱 إلكترونيات (سيريال / ضمان)</span>
+        <span class="mode-chip">🍽️ أغذية وهدايا (وزن / ملاحظة)</span>
+        <span class="mode-chip">🏢 جملة وشركات (SKU + VAT)</span>
+        <span class="mode-chip">🛠️ خدمات وتفصيل خاص</span>
+        <span class="mode-chip">✨ نشاط مخصص باسم عمودك</span>
+      </div>
+
+      <div class="feat-grid" style="margin-top:28px;">
+        <div class="card">
+          <div class="icon-box">🎨</div>
+          <h3>4 قوالب تصميم + ألوان براندك</h3>
+          <p>اختر بين قالب <strong>فخم عصري</strong>، <strong>مينيمال شيك</strong>، <strong>كلاسيك رسمي</strong>، أو <strong>إيصال حراري 80mm</strong> للكاشير وداخل الطرود، مع Color Picker يطابق لون اللوجو بتاعك.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🖼️</div>
+          <h3>تحميل صورة PNG للواتساب بضغطة زر</h3>
+          <p>حمّل الفاتورة كصورة عالية الجودة تبعتها للعميل في شات واتساب فورًا، أو اطبعها PDF / حراري، أو افتح شات واتساب العميل برسالة ملخص جاهزة.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📲</div>
+          <h3>QR Code حقيقي + ختم رقمي</h3>
+          <p>يولّد QR Code حقيقي قابل للمسح يفتح واتساب أو إنستجرام براندك تلقائيًا + ختم رقمي احترافي (أصلي 100% / مدفوع / ضمان معتمد) + ضريبة VAT اختيارية.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🛒</div>
+          <h3>قسم كاشير السوبر ماركت السريع (POS)</h3>
+          <p>يدعم <strong>قارئ الباركود USB/Bluetooth</strong> فورًا + أصناف الوزن والكسور + <strong>حاسبة الباقي للعميل</strong> + تعليق الفواتير (F8) + خصم مخزون تلقائي + <strong>تقفيل الوردية (Z-Report)</strong> وطباعة بون 80mm بـ F4!</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📦</div>
+          <h3>كتالوج منتجات سريع + نسخ احتياطي</h3>
+          <p>احفظ منتجاتك وأسعارها مرة واحدة وأضفها لأي فاتورة بضغطة زر! مع سجل فواتير قابل للبحث والتكرار وتصدير Excel CSV ونسخ احتياطي JSON.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="container">
+      <div class="sec-head">
+        <h2>كل اللي هتاخده فورًا داخل باقة تاجر برو v2.0</h2>
+        <p>3 أدوات احترافية متكاملة في ملف واحد خفيف يعمل بدون إنترنت:</p>
+      </div>
+      <div class="bundle-grid">
+        <div class="bundle-card">
+          <span class="bundle-tag">الأداة #1 — التطبيق الذكي v2.0</span>
+          <h3>استوديو الفواتير المتكيّف + حاسبة الأرباح</h3>
+          <ul>
+            <li>7 أوضاع نشاط ذكية + 4 قوالب تصميم + تعديل مباشر داخل الفاتورة وسحب الختم</li>
+            <li><strong>قسم كاشير POS للسوبر ماركت</strong> (باركود + وزن + حاسبة باقي + تعليق بون + Z-Report)</li>
+            <li>تصدير صورة PNG عالية الدقة للواتساب + طباعة PDF وإيصال حراري 80mm</li>
+            <li>QR Code حقيقي أوفلاين + ختم رقمي قابل للتحريك + لوجو البراند + عربي/إنجليزي</li>
+            <li>تعدد العملات (ج.م / ر.س / د.إ / د.ك / $) + ضريبة VAT + محاكي أرباح الـ COD</li>
+          </ul>
+        </div>
+        <div class="bundle-card">
+          <span class="bundle-tag">الأداة #2 — ملف Excel / Google Sheets</span>
+          <h3>نظام إدارة المتجر والأرباح (6 شيتات ذكية)</h3>
+          <ul>
+            <li>لوحة تحكم تلقائية بـ 3,741 معادلة ورسوم بيانية فورية</li>
+            <li>حساب صافي الربح الحقيقي + الـ ROAS + نسبة المرتجعات</li>
+            <li>إدارة المخزون بتنبيهات ملونة (متوفر / قرب ينفد / نفد)</li>
+            <li>سجل أوردرات يخصم خسارة شحن المرتجع تلقائيًا</li>
+            <li>حاسبة تسعير واختبار حساسية لنسبة المرتجعات</li>
+          </ul>
+        </div>
+        <div class="bundle-card">
+          <span class="bundle-tag">الأداة #3 — هدية مجانية مع الباقة</span>
+          <h3>دليل تقليل المرتجعات + 6 قوالب واتساب</h3>
+          <ul>
+            <li>معادلة التسعير الصحيحة عشان متخسرش من الإعلانات والمرتجعات</li>
+            <li>7 طرق عملية لتقليل المرتجعات من 25% لأقل من 10%</li>
+            <li>6 قوالب رسائل واتساب جاهزة للنسخ بضغطة زر (تأكيد، عربون، يوم التسليم، إنقاذ أوردر، طلب ريفيو، إعادة البيع)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="pricing-box">
+        <span class="pill">🔥 عرض إطلاق الإصدار v2.0 لفترة محدودة</span>
+        <div class="price-old">بدل 600 ج.م</div>
+        <div class="price-now"><span class="js-price">249</span> <span>ج.م فقط</span></div>
+        <p style="color:#cbd5e1;">دفع مرة واحدة — ملكك مدى الحياة — بدون أي اشتراكات شهرية — استخدمه لعدد غير محدود من الفواتير!</p>
+
+        <div class="pay-methods">
+          <span class="pay-chip">📱 محفظة إلكترونية (اتصالات / فودافون / أورنج كاش)</span>
+          <span class="pay-chip">⚡ تحويل InstaPay على المحفظة</span>
+        </div>
+
+        <div style="background:rgba(16,185,129,0.12); border:1px dashed var(--emerald); border-radius:12px; padding:12px 16px; margin:14px 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px;">
+          <span style="font-size:14px; color:#cbd5e1;">رقم التحويل (محفظة / InstaPay):</span>
+          <strong id="walletNumDisplay" style="font-size:20px; letter-spacing:1px; color:#fff; direction:ltr;">01104199841</strong>
+          <button type="button" onclick="copyWalletNum(this)" style="background:var(--emerald); color:#fff; border:none; padding:6px 14px; border-radius:8px; font-family:inherit; font-weight:700; font-size:12.5px; cursor:pointer;">📋 نسخ الرقم</button>
+        </div>
+
+        <div class="steps-mini">
+          <strong style="display:block; margin-bottom:8px; color:#6ee7b7;">خطوات الاستلام الفوري (في أقل من دقيقتين):</strong>
+          <ol>
+            <li>حوّل قيمة الباقة (<span class="js-price">249</span> ج.م) على رقم المحفظة <strong dir="ltr">01104199841</strong> (من أي محفظة كاش أو InstaPay).</li>
+            <li>اضغط على زر واتساب بالأسفل وابعت سكرين شوت التحويل.</li>
+            <li>استلم ملف الباقة الكامل فورًا على واتساب + دليل التشغيل في دقيقتين.</li>
+          </ol>
+        </div>
+
+        <a id="whatsappOrderBtn" href="#" target="_blank" class="btn-main" style="width:100%; justify-content:center; font-size:18px;">
+          📲 اطلب باقة تاجر برو v2.0 الآن عبر واتساب
+        </a>
+        <p id="paymentDetailsNote" style="margin-top:14px; font-size:12.5px; color:var(--muted);"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head"><h2>الأسئلة الشائعة</h2></div>
+      <div class="faq-list">
+        <details>
+          <summary>هل يناسب محلي أو براندي أياً كان نوع المنتجات؟</summary>
+          <p>نعم 100%! فيه 7 أوضاع جاهزة (ملابس، عطور، إلكترونيات وضمان، أغذية، جملة VAT، خدمات) بالإضافة لوضع "نشاط مخصص" تكتب فيه اسم العمود اللي يناسب شغلك بالظبط.</p>
+        </details>
+        <details>
+          <summary>هل يشتغل على الموبايل والكمبيوتر وبدون إنترنت؟</summary>
+          <p>أيوه! تطبيق استوديو الفواتير عبارة عن ملف واحد بيفتح في أي متصفح بدون تثبيت وبدون إنترنت، وبيحفظ بياناتك ومنتجاتك وفواتيرك تلقائيًا على جهازك.</p>
+        </details>
+        <details>
+          <summary>هل أقدر أطلع الفاتورة صورة PNG للواتساب أو أطبعها على طابعة حرارية 80mm؟</summary>
+          <p>طبعًا! فيه زر مباشر لتحميل الفاتورة كصورة PNG عالية الدقة جاهزة للإرسال على واتساب، وكمان فيه قالب إيصال حراري 80mm جاهز للطباعة على طابعات الكاشير والشحن أو حفظه PDF.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 تاجر برو v2.0 (Tager Pro) — جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // عدّل رقم واتسابك والسعر هنا فقط قبل رفع الصفحة!
+    // =========================================================
+    const CONFIG = {
+      whatsappNumber: "201104199841",
+      walletNumber: "01104199841",
+      priceEgp: "249"
+    };
+
+    document.querySelectorAll(".js-price").forEach(el => el.textContent = CONFIG.priceEgp);
+    document.getElementById("walletNumDisplay").textContent = CONFIG.walletNumber;
+    const waText = encodeURIComponent(`أهلاً، عايز أطلب باقة تاجر برو v2.0 (Tager Pro) بعرض الـ ${CONFIG.priceEgp} ج.م — هحوّل على المحفظة ${CONFIG.walletNumber}.`);
+    document.getElementById("whatsappOrderBtn").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${waText}`;
+    document.getElementById("paymentDetailsNote").textContent =
+      `التحويل متاح من أي محفظة إلكترونية (اتصالات / فودافون / أورنج / وي باي) أو عبر InstaPay على الرقم ${CONFIG.walletNumber} — استلام فوري خلال دقائق.`;
+
+    function copyWalletNum(btn) {
+      navigator.clipboard.writeText(CONFIG.walletNumber).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "تم النسخ ✓";
+        setTimeout(() => btn.textContent = old, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
