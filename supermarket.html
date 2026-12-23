@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كاشير برو (Cashier Pro POS) — أسرع برنامج كاشير للسوبر ماركت والميني ماركت بدون اشتراكات</title>
+  <style>
+    :root {
+      --bg: #060d18; --surface: #0f172a; --surface-2: #162238;
+      --border: #243452; --text: #f8fafc; --muted: #94a3b8;
+      --emerald: #10b981; --emerald-dark: #059669; --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #08272b 0%, var(--bg) 52%);
+      color: var(--text); line-height: 1.7;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    nav {
+      padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: sticky; top: 0; background: rgba(6, 13, 24, 0.92);
+      backdrop-filter: blur(12px); z-index: 40;
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .logo-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      display: grid; place-items: center; font-size: 15px; color: #fff;
+    }
+    .v-badge {
+      background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4);
+      font-size: 11px; padding: 1px 8px; border-radius: 99px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-switch {
+      color: #cbd5e1; text-decoration: none; border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 12.5px;
+      background: rgba(255,255,255,0.03);
+    }
+    .nav-switch:hover { border-color: var(--emerald); color: #6ee7b7; }
+    .nav-cta {
+      background: var(--emerald); color: #fff; text-decoration: none;
+      padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+    }
+    .nav-cta:hover { background: var(--emerald-dark); }
+
+    .hero { padding: 54px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 36px; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } }
+    .pill {
+      display: inline-block; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.45);
+      color: #6ee7b7; padding: 5px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700; margin-bottom: 15px;
+    }
+    .hero h1 { font-size: clamp(27px, 4vw, 43px); line-height: 1.3; font-weight: 900; margin-bottom: 15px; }
+    .hero h1 span { color: var(--emerald); }
+    .hero p { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 900px) { .hero-actions { justify-content: center; } }
+
+    .btn-main {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 12px;
+      font-weight: 800; font-size: 16px; box-shadow: 0 12px 28px rgba(16,185,129,0.3);
+      display: inline-flex; align-items: center; gap: 8px; transition: transform 0.18s;
+    }
+    .btn-main:hover { transform: translateY(-2px); }
+    .btn-sec {
+      border: 1px solid var(--border); color: var(--text); text-decoration: none;
+      padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      background: rgba(255,255,255,0.03);
+    }
+    .trust-row { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #cbd5e1; }
+    @media (max-width: 900px) { .trust-row { justify-content: center; } }
+    .hero-img-wrap {
+      border-radius: 20px; overflow: hidden; border: 1px solid rgba(16,185,129,0.35);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .hero-img-wrap img { width: 100%; display: block; }
+
+    section { padding: 50px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+    .sec-head h2 { font-size: clamp(22px, 3vw, 31px); font-weight: 800; margin-bottom: 9px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 7px; }
+    .card p { color: var(--muted); font-size: 13.5px; }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 12px; background: rgba(16,185,129,0.14);
+      color: var(--emerald); display: grid; place-items: center; font-size: 20px; margin-bottom: 12px;
+    }
+
+    .pricing-box {
+      max-width: 740px; margin: 0 auto;
+      background: linear-gradient(145deg, #0e1e33 0%, #081e1c 100%);
+      border: 2px solid var(--emerald); border-radius: 22px; padding: 36px 28px; text-align: center;
+      box-shadow: 0 24px 60px rgba(16,185,129,0.2);
+    }
+    .price-old { text-decoration: line-through; color: var(--muted); font-size: 18px; }
+    .price-now { font-size: 48px; font-weight: 900; color: #fff; line-height: 1.2; margin: 6px 0; }
+    .price-now span { font-size: 18px; color: var(--emerald); font-weight: 700; }
+    .pay-methods { margin: 18px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .pay-chip {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    }
+    .wallet-box {
+      background: rgba(16,185,129,0.12); border: 1px dashed var(--emerald); border-radius: 12px;
+      padding: 12px 16px; margin: 14px 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+    }
+    .steps-mini {
+      text-align: right; background: rgba(7,13,24,0.6); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; margin: 18px 0; font-size: 14px;
+    }
+    .steps-mini ol { padding-right: 18px; display: grid; gap: 6px; color: #cbd5e1; }
+
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+    summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid rgba(255,255,255,0.07); padding: 26px 0; text-align: center; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">
+        <div class="logo-mark">CP</div>
+        <span>كاشير برو</span>
+        <span class="v-badge">السوبر ماركت POS</span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-switch">💎 عندك براند أونلاين؟ شوف تاجر برو للبراندات</a>
+        <a href="#pricing" class="nav-cta">اطلب النظام الآن</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">🛒 مخصص للسوبر ماركت والميني ماركت ومحلات البقالة والتجزئة</span>
+        <h1>أسرع <span>نظام كاشير POS للسوبر ماركت</span> بالباركود وتقفيل الوردية — بدون اشتراك شهري!</h1>
+        <p>وداعًا للدفاتر أو برامج الكاشير اللي بآلاف الجنيهات! <strong>كاشير برو</strong> بيشتغل على أي لاب توب أو كمبيوتر <strong>بدون إنترنت</strong>، بيدعم قارئ الباركود، أصناف الوزن، حاسبة الباقي، تعليق البون، وطباعة بون حراري 80mm نضيف 100%.</p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn-main">⚡ احصل على كاشير برو بـ <span class="js-price">299</span> ج.م</a>
+          <a href="#features" class="btn-sec">شوف إمكانيات الكاشير</a>
+        </div>
+        <div class="trust-row">
+          <span>✅ دفع مرة واحدة مدى الحياة</span>
+          <span>✅ يعمل بدون إنترنت 100%</span>
+          <span>✅ يدعم قارئ الباركود وطابعة 80mm</span>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="supermarket-cover.jpg" alt="نظام كاشير برو للسوبر ماركت POS" />
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <h2>مصمم للسرعة والدقة في وقت الزحمة — صفر أخطاء!</h2>
+        <p>كل اللي محتاجه صاحب السوبر ماركت أو الميني ماركت في شاشة سريعة ومريحة:</p>
+      </div>
+
+      <div class="feat-grid">
+        <div class="card">
+          <div class="icon-box">⚡</div>
+          <h3>قارئ باركود فوري + اختصارات كيبورد</h3>
+          <p>يدعم أي قارئ باركود USB أو Bluetooth بدون تثبيت! ولو باركود جديد مش متسجل، بتسجّله في ثانيتين. اختصارات سريعة: <strong>F2</strong> للباركود، <strong>F4</strong> بيع وطباعة بون 80mm، <strong>F8</strong> تعليق بون، <strong>F9</strong> مسح.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">⚖️</div>
+          <h3>دعم أصناف الوزن + حاسبة الباقي للعميل</h3>
+          <p>بيع الجبن والخضار بالكسور (0.25 أو 1.5 كجم) بدقة، ومعاه أزرار فئات نقدية سريعة (50 / 100 / 200 / 500) تطلع <strong>الباقي للعميل</strong> فورًا بدون أي غلط في الحساب.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📦</div>
+          <h3>تحكم فوري في الأسعار والمخزون والنواقص</h3>
+          <p>عدّل سعر التكلفة أو البيع أو المخزون مباشرة في الجدول، اضغط <strong>+ توريد</strong> لإضافة بضاعة جديدة، وزر <strong>⚠️ النواقص</strong> يطلعلك الأصناف اللي قربت تخلص فورًا.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📜</div>
+          <h3>سجل المبيعات والمرتجعات + إعادة طباعة</h3>
+          <p>كل بون بيتسجل بوضوح (الأصناف والكميات والسعر واسم الكاشير والوقت) مع زر <strong>إعادة طباعة</strong> وزر <strong>↩️ مرتجع</strong> يرجّع البضاعة للمخزون ويخصم المبلغ من الوردية تلقائيًا.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🖨️</div>
+          <h3>بون حراري 80mm نضيف + تقفيل الوردية</h3>
+          <p>طباعة بون احترافي باسم محلك والكاشير وعدد القطع بدون أي مسارات متصفح، بالإضافة لطباعة <strong>تقرير تقفيل الوردية (Z-Report)</strong> لمعرفة الكاش في الدرج وصافي ربح اليوم.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">💾</div>
+          <h3>تصدير Excel + نسخ احتياطي كامل</h3>
+          <p>صدّر يومية المبيعات لملف Excel بضغطة زر، واحفظ نسخة احتياطية كاملة لأصنافك وأسعارك وسجل مبيعاتك (JSON) لاستعادتها على أي جهاز في ثانية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="pricing-box">
+        <span class="pill">🔥 عرض الإطلاق للسوبر ماركت والمحلات</span>
+        <div class="price-old">بدل 950 ج.م</div>
+        <div class="price-now"><span class="js-price">299</span> <span>ج.م فقط</span></div>
+        <p style="color:#cbd5e1;">دفع مرة واحدة — ملكك مدى الحياة — بدون أي اشتراكات شهرية أو تجديد سنوي!</p>
+
+        <div class="pay-methods">
+          <span class="pay-chip">📱 اتصالات كاش (e& Cash)</span>
+          <span class="pay-chip">📲 تحويل من أي محفظة (فودافون / أورنج / وي باي)</span>
+        </div>
+
+        <div class="wallet-box">
+          <span style="font-size:14px; color:#cbd5e1;">رقم محفظة التحويل (اتصالات كاش):</span>
+          <strong id="walletNumDisplay" style="font-size:21px; letter-spacing:1px; color:#fff; direction:ltr;">01104199841</strong>
+          <button type="button" onclick="copyWalletNum(this)" style="background:var(--emerald); color:#fff; border:none; padding:6px 14px; border-radius:8px; font-family:inherit; font-weight:700; font-size:12.5px; cursor:pointer;">📋 نسخ الرقم</button>
+        </div>
+
+        <div class="steps-mini">
+          <strong style="display:block; margin-bottom:8px; color:#6ee7b7;">خطوات الاستلام الفوري (في أقل من دقيقتين):</strong>
+          <ol>
+            <li>حوّل قيمة النظام (<span class="js-price">299</span> ج.م) على رقم محفظة اتصالات كاش <strong dir="ltr">01104199841</strong> (متاح التحويل من أي محفظة إلكترونية في مصر).</li>
+            <li>اضغط على زر واتساب بالأسفل وابعت سكرين شوت التحويل.</li>
+            <li>استلم ملف نظام <strong>كاشير برو POS</strong> فورًا على واتساب + دليل التشغيل السريع.</li>
+          </ol>
+        </div>
+
+        <a id="whatsappOrderBtn" href="#" target="_blank" class="btn-main" style="width:100%; justify-content:center; font-size:18px;">
+          📲 اطلب نظام كاشير برو للسوبر ماركت عبر واتساب
+        </a>
+        <p id="paymentDetailsNote" style="margin-top:14px; font-size:12.5px; color:var(--muted);"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head"><h2>الأسئلة الشائعة</h2></div>
+      <div class="faq-list">
+        <details>
+          <summary>هل يشتغل على أي جهاز كمبيوتر أو لاب توب عادي بدون إنترنت؟</summary>
+          <p>أيوه 100%! مش محتاج جهاز غالي ولا تثبيت معقد ولا إنترنت — بتفتح الملف في Chrome أو Edge وبيشتغل فورًا مع قارئ الباركود وطابعة الريسيت 80mm.</p>
+        </details>
+        <details>
+          <summary>هل أقدر أعدل الأسعار وأزوّد المخزون بسهولة يوميًا؟</summary>
+          <p>طبعًا! فيه شاشة كاملة لتعديل سعر التكلفة أو البيع أو المخزون مباشرة جوه الجدول + زر (+ توريد) لإضافة البضاعة الجديدة + زر النواقص.</p>
+        </details>
+        <details>
+          <summary>هل أقدر أحوّل من فودافون كاش أو أورنج كاش على رقم اتصالات كاش؟</summary>
+          <p>نعم، التحويل متاح فوري من أي محفظة إلكترونية في مصر (فودافون / أورنج / وي باي / اتصالات كاش) على الرقم 01104199841.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 كاشير برو (Cashier Pro POS) — جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      whatsappNumber: "201104199841",
+      walletNumber: "01104199841",
+      priceEgp: "299"
+    };
+    document.querySelectorAll(".js-price").forEach(el => el.textContent = CONFIG.priceEgp);
+    document.getElementById("walletNumDisplay").textContent = CONFIG.walletNumber;
+    const waText = encodeURIComponent(`أهلاً، عايز أطلب نظام كاشير برو للسوبر ماركت (Cashier Pro POS) بعرض الـ ${CONFIG.priceEgp} ج.م — هحوّل على محفظة اتصالات كاش ${CONFIG.walletNumber}.`);
+    document.getElementById("whatsappOrderBtn").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${waText}`;
+    document.getElementById("paymentDetailsNote").textContent =
+      `التحويل متاح على محفظة اتصالات كاش ${CONFIG.walletNumber} (أو من أي محفظة إلكترونية في مصر) — استلام فوري على واتساب.`;
+
+    function copyWalletNum(btn) {
+      navigator.clipboard.writeText(CONFIG.walletNumber).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "تم النسخ ✓";
+        setTimeout(() => btn.textContent = old, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
